@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Step 9: Set title to "Homepage" -->
+    <title>Homepage</title>
+    <style>
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>User Profile Page</h1>
+    <div class="greeting">
+        <h4 id="greeting">Welcome!</h4>
+    </div>
+    <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+    <footer>
+        23110035d Fong Chi Yam - EIE4432 Lab 4 |
+        System Time: <span id="systemTime"></span>
+    </footer>
+
+    <!-- Script to update system time in real-time (HKT) -->
+    <script src="js/index.js"></script>
+    <script>
+        function updateSystemTime() {
+            const hktTime = new Date().toLocaleString('en-HK', {
+                timeZone: 'Asia/Hong_Kong',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+            });
+            document.getElementById('systemTime').textContent = hktTime;
+        }
+
+        // Update time immediately and refresh every second
+        updateSystemTime();
+        setInterval(updateSystemTime, 1000);
+    </script>
+</body>
+</html>
